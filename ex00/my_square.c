@@ -8,26 +8,23 @@ void my_square(int x, int y) {
 
     for (int row = 0; row < y; row++) {
         for (int col = 0; col < x; col++) {
-            int is_top_or_bottom = (row == 0 || row == y - 1);
-            int is_left_or_right = (col == 0 || col == x - 1);
-
-            if (is_top_or_bottom && is_left_or_right) {
-                putchar('o');
-            } else if (is_top_or_bottom) {
-                putchar('-');
-            } else if (is_left_or_right) {
-                putchar('|');
+            if ((row == 0 || row == y - 1) && (col == 0 || col == x - 1)) {
+                printf("o");
+            } else if (row == 0 || row == y - 1) {
+                printf("-");
+            } else if (col == 0 || col == x - 1) {
+                printf("|");
             } else {
-                putchar(' ');
+                printf(" ");
             }
         }
-        putchar('\n');
+        printf("\n");
     }
 }
 
 int main(int ac, char **av) {
     if (ac < 3) {
-        return 1;
+        return 0;
     }
 
     int x = atoi(av[1]);
